@@ -1,0 +1,99 @@
+GET http://localhost:5000/
+
+
+###-register controller
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+    "name":"Tejashvi",
+    "email":"Tejashvi@mail.com",
+    "password":"tejas@123",
+    "phone":"8527001080",
+    "answer":"my name is tejas"
+}
+
+###-login controller
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email":"Tejashvi@mail.com",
+    "password":"tejas@123"
+}
+
+# {
+#     "email":"ajay@mail.com",
+#     "password":"ajay@123"
+# }
+
+###-ai-summary controller
+POST http://localhost:5000/api/ai-sum/generate-summary
+Content-Type: application/json
+
+{
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald"
+}
+
+###-for favourites
+curl -X POST http://localhost:5000/api/auth/favorites \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGYzNmJjNmMwYWM0NzI4OTQyMjcwNjIiLCJpYXQiOjE3NjE3ODUxNzUsImV4cCI6MTc2MjIxNzE3NX0.Lx9f2IxcvqowWTrUy1ppoEG_j4gnaTA9uXMLUIGrnOQ" \
+-H "Content-Type: application/json" \
+-d '{"book_id": 101}'
+
+
+## BOOK RECOMMENDATION SERVICE ROUTES
+
+### Get all available genres
+GET http://localhost:5000/api/recommendations/genres
+
+### Search for books (by title or author)
+GET http://localhost:5000/api/recommendations/search?query=harry potter&limit=5
+
+### Get top-rated books
+GET http://localhost:5000/api/recommendations/top-books?limit=10
+
+### Get trending (most popular) books
+GET http://localhost:5000/api/recommendations/trending?limit=10
+
+### Get system statistics
+GET http://localhost:5000/api/recommendations/stats
+
+###
+# 2. Recommendation Routes
+
+### Get recommendations based on a book title
+GET http://localhost:5000/api/recommendations/recommend-by-title?title=the hobbit&limit=8
+
+### Get recommendations based on an author
+GET http://localhost:5000/api/recommendations/recommend-by-author?author=tolkien&limit=8
+
+### Get recommendations based on multiple genres
+GET http://localhost:5000/api/recommendations/recommend-by-genres?genres=historical&limit=7
+
+
+###
+# 3. User & Book Specific Routes
+
+### Get detailed information for a single book by its ID
+GET http://localhost:5000/api/recommendations/book/1
+
+### Track a user interaction (POST request)
+POST http://localhost:5000/api/recommendations/user/interact
+Content-Type: application/json
+
+{
+  "user_id": "user123",
+  "book_title": "The Hobbit",
+  "interaction_type": "favorite",
+  "rating": 5
+}
+
+### Get a specific user's interaction history
+GET http://localhost:5000/api/recommendations/user/690229ed7a4e2684b84d1c7c/history
+
+
+###
+GET https://generativelanguage.googleapis.com/v1beta/models?key=AIzaSyDeT26xWNVVqWFmD2Px1QwszxcPlNiP6EQ
+
